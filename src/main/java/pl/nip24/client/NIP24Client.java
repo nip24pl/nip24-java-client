@@ -1,5 +1,5 @@
 /**
- * Copyright 2015-2025 NETCAT (www.netcat.pl)
+ * Copyright 2015-2026 NETCAT (www.netcat.pl)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  * 
  * @author NETCAT <firma@netcat.pl>
- * @copyright 2015-2025 NETCAT (www.netcat.pl)
+ * @copyright 2015-2026 NETCAT (www.netcat.pl)
  * @license http://www.apache.org/licenses/LICENSE-2.0
  */
 
@@ -52,7 +52,7 @@ import java.util.*;
  */
 public class NIP24Client {
 	
-	public final static String VERSION = "1.4.4";
+	public final static String VERSION = "1.4.5";
 
 	public final static String PRODUCTION_URL = "https://www.nip24.pl/api";
 	public final static String TEST_URL = "https://www.nip24.pl/api-test";
@@ -239,11 +239,11 @@ public class NIP24Client {
 	 * @param force parametr ignorowany, zostawiony dla zachowania kompatybilności wstecznej
 	 * @return dane firmy lub null w przypadku błędu
 	 */
-	public InvoiceData getInvoiceData(Number type, String number, boolean force)
+    public InvoiceData getInvoiceData(Number type, String number, boolean force)
 	{
 		return getInvoiceData(type, number);
 	}
-	
+
 	/**
 	 * Pobranie podstawowych danych firmy do faktury
 	 * @param type typ numeru identyfikującego firmę
@@ -518,7 +518,7 @@ public class NIP24Client {
 	{
 		return getAllData(Number.NIP, nip);
 	}
-	
+
 	/**
 	 * Pobranie szczegółowych danych firmy
 	 * @param nip numer NIP
@@ -1173,6 +1173,7 @@ public class NIP24Client {
 			status.setItemPriceSearchVAT(Float.parseFloat(getString(doc, "/result/account/billingPlan/itemPriceSearchVAT", "0")));
 
 			status.setLimit(Integer.parseInt(getString(doc, "/result/account/billingPlan/limit", "0")));
+			status.setAdditionalQueries(Integer.parseInt(getString(doc, "/result/account/billingPlan/additionalQueries", "0")));
 			status.setRequestDelay(Integer.parseInt(getString(doc, "/result/account/billingPlan/requestDelay", "0")));
 			status.setDomainLimit(Integer.parseInt(getString(doc, "/result/account/billingPlan/domainLimit", "0")));
 

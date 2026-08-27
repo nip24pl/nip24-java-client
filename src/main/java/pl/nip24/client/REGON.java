@@ -1,5 +1,5 @@
 /**
- * Copyright 2015-2025 NETCAT (www.netcat.pl)
+ * Copyright 2015-2026 NETCAT (www.netcat.pl)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  * 
  * @author NETCAT <firma@netcat.pl>
- * @copyright 2015-2025 NETCAT (www.netcat.pl)
+ * @copyright 2015-2026 NETCAT (www.netcat.pl)
  * @license http://www.apache.org/licenses/LICENSE-2.0
  */
 
@@ -33,7 +33,7 @@ public class REGON {
 	 */
 	public static String normalize(String regon)
 	{
-		if (regon == null || regon.length() == 0) {
+		if (regon == null || regon.isEmpty()) {
 			return null;
 		}
 
@@ -80,7 +80,7 @@ public class REGON {
 	 */
 	private static boolean isValidR9(String regon)
 	{
-		int w[] = {
+		int[] w = {
 			8, 9, 2, 3, 4, 5, 6, 7
 		};
 
@@ -110,7 +110,7 @@ public class REGON {
 	 */
 	private static boolean isValidR14(String regon)
 	{
-		int w[] = {
+		int[] w = {
 			2, 4, 8, 5, 0, 9, 7, 3, 6, 1, 2, 4, 8
 		};
 

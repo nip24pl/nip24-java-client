@@ -1,5 +1,5 @@
 /**
- * Copyright 2015-2025 NETCAT (www.netcat.pl)
+ * Copyright 2015-2026 NETCAT (www.netcat.pl)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  * 
  * @author NETCAT <firma@netcat.pl>
- * @copyright 2015-2025 NETCAT (www.netcat.pl)
+ * @copyright 2015-2026 NETCAT (www.netcat.pl)
  * @license http://www.apache.org/licenses/LICENSE-2.0
  */
 
@@ -36,7 +36,7 @@ public class WebProxy extends Authenticator {
 	private String login;
 	private String password;
 	
-	private Vector<String> list;
+	private final Vector<String> list;
 	
 	/**
 	 * Tworzy nowy obiekt
@@ -52,7 +52,7 @@ public class WebProxy extends Authenticator {
 		this.port = port;
 		this.login = login;
 		this.password = password;
-		this.list = new Vector<String>();
+		this.list = new Vector<>();
 		
 		if (list != null) {
 			String[] hosts = list.split("[,; ]");

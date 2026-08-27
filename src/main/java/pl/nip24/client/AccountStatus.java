@@ -1,5 +1,5 @@
 /**
- * Copyright 2015-2025 NETCAT (www.netcat.pl)
+ * Copyright 2015-2026 NETCAT (www.netcat.pl)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  * 
  * @author NETCAT <firma@netcat.pl>
- * @copyright 2015-2025 NETCAT (www.netcat.pl)
+ * @copyright 2015-2026 NETCAT (www.netcat.pl)
  * @license http://www.apache.org/licenses/LICENSE-2.0
  */
 
@@ -44,6 +44,7 @@ public class AccountStatus {
 	protected float itemPriceSearchVAT;
 
     protected int limit;
+	protected int additionalQueries;
     protected int requestDelay;
     protected int domainLimit;
 
@@ -317,6 +318,24 @@ public class AccountStatus {
 	public void setLimit(int limit)
 	{
 		this.limit = limit;
+	}
+
+	/**
+	 * Ilość dodatkowych zapytań dokupionych poza planem
+	 * @return ilość zapytań
+	 */
+	public int getAdditionalQueries()
+	{
+		return additionalQueries;
+	}
+
+	/**
+	 * Ilość dodatkowych zapytań dokupionych poza planem
+	 * @param additionalQueries ilość zapytań
+	 */
+	public void setAdditionalQueries(int additionalQueries)
+	{
+		this.additionalQueries = additionalQueries;
 	}
 
 	/**
@@ -859,6 +878,7 @@ public class AccountStatus {
 			+ ", itemPriceSearchVAT = " + itemPriceSearchVAT
 
 			+ ", limit = " + limit
+			+ ", additionalQueries = " + additionalQueries
 			+ ", requestDelay = " + requestDelay
 			+ ", domainLimit = " + domainLimit
 

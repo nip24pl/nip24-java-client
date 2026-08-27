@@ -35,7 +35,7 @@ Add the following dependency to your project's POM:
 <dependency>
     <groupId>pl.nip24</groupId>
     <artifactId>nip24-client</artifactId>
-    <version>1.4.4</version>
+    <version>1.4.5</version>
 </dependency>
 ```
 
